@@ -1,0 +1,20 @@
+{
+  "name": "note_app_server",
+  "type": "module",
+  "module": "server.js",
+  "dependencies": {
+    "argon2": "^0.44.0",
+    "express": "^5.1.0",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.0",
+    "cors": "^2.8.5",
+    "swagger-ui-express": "^5.0.0",
+    "swagger-jsdoc": "^6.2.8"
+  },
+  "private": true,
+  "scripts": {
+    "start": "bun ./src/server.js",
+    "dev:start": "bun --hot ./src/server.js"
+  }
+}
