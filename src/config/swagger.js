@@ -1,5 +1,7 @@
 import swaggerJsdoc from "swagger-jsdoc";
 
+const isProduction = process.env.NODE_ENV;
+
 const options = {
   definition: {
     openapi: "3.0.0",
@@ -9,10 +11,14 @@ const options = {
       description:
         "A simple Notes API with JWT authentication and per-user note management",
     },
-    servers: [
-      { url: "http://localhost:8000", description: "Development server" },
-      { url: "https://api.example.com", description: "Production server" },
-    ],
+    servers: isProduction
+      ? [
+          {
+            url: "https://notes-app-cx49.onrender.com",
+            description: "Production server",
+          },
+        ]
+      : [{ url: "http://localhost:8000", description: "Development server" }],
     components: {
       securitySchemes: {
         bearerAuth: {
